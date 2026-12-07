@@ -1547,69 +1547,283 @@ p {
   margin: 1rem 0;
 }
 
-/* ------- RESPONSIVENESS ------- */
+/* ------- RESPONSIVENESS -------
+   Phone   ≤ 37.4375rem (≤ 599px)
+   Tablet  37.5–63.9375rem (600–1023px)
+   Desktop ≥ 64rem (1024px and up) = the layout above */
 
-/* Width at 900px */
-@media (max-width: 56.25rem) {
+/* Hamburger (under 800px): hidden checkbox + label inside each .home-nav */
+.nav-toggle,
+.nav-burger {
+  display: none;
+}
+
+/* ---------- Tablet + Phone ---------- */
+@media (max-width: 63.9375rem) {
+  /* nav: one row beside the logo (800px+ fits even admin's 6 links; below 800px the hamburger takes over) */
+  .home-nav {
+    padding: 1.125rem 2rem;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+  .home-nav-links {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+  .nav-btn {
+    font-size: 0.85rem;
+    padding: 0.45rem 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* home: headline + image stacked, features in three short columns */
   .home-hero {
     flex-direction: column;
-    padding: 2rem 1.5rem 3rem;
+    align-items: stretch;
+    padding: 2rem 2rem 2.5rem;
   }
-
+  .home-hero-left {
+    max-width: 36rem;
+  }
+  .headline {
+    font-size: 2.75rem;
+  }
   .home-hero-right {
-    max-width: 100%;
+    max-width: 30rem;
     width: 100%;
+    align-self: center;
   }
-
   .home-features {
-    grid-template-columns: 1fr;
-    padding: 2.5rem 1.5rem;
+    padding: 2.5rem 2rem;
+    gap: 1rem;
+  }
+  .feature-card {
+    padding: 1.5rem;
   }
 
-  .home-nav {
-    padding: 1.125rem 1.5rem;
-  }
-
-  .content-wrapper {
-    grid-template-columns: 1fr;
-  }
-
+  /* page content: 2rem side margins */
+  .listings,
   .explore-body {
-    padding: 2rem 1.5rem 3rem;
+    padding: 2rem 2rem 3rem;
   }
 
+  /* explore filters wrap; cards in two columns that can shrink */
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .filter-group {
+    flex-wrap: wrap;
+  }
   .explore-grid,
   .event-grid {
-    grid-template-columns: repeat(2, minmax(17.5rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* details: shorter photo, narrower side padding */
+  .details-carousel-track {
+    height: 300px;
+  }
+  .details-info {
+    padding: 2rem 2.5rem 2.5rem;
+  }
+
+  /* admin table */
   .admin-table {
     font-size: 0.85rem;
   }
-
   .admin-table th,
   .admin-table td {
     padding: 0.75rem 0.5rem;
   }
-
   .admin-delete-btn {
     padding: 0.3rem 0.75rem;
     font-size: 0.75rem;
   }
 
+  /* profile: picture card above the form */
   .profile-layout {
     grid-template-columns: 1fr;
   }
-
-  .profile-left-card {
+  .profile-left {
     position: static;
+  }
+
+  /* forms: wider submit button */
+  .event-form button[type="submit"] {
+    width: 50%;
   }
 }
 
-/* Width at 600px */
-@media (max-width: 37.5rem) {
+/* ---------- Phone ---------- */
+/* Under 800px: hamburger menu */
+@media (max-width: 49.9375rem) {
+  /* nav: under 800px show logo + ☰; links drop down as a menu */
+  .home-nav {
+    position: relative;
+    flex-wrap: nowrap;
+  }
+  .nav-burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.5rem;
+    border: 0.1rem solid var(--white-70);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+  }
+  .nav-burger span {
+    display: block;
+    height: 0.125rem;
+    background: #fff;
+    border-radius: 1px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+  .nav-toggle:checked + .nav-burger span:nth-child(1) {
+    transform: translateY(0.425rem) rotate(45deg);
+  }
+  .nav-toggle:checked + .nav-burger span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle:checked + .nav-burger span:nth-child(3) {
+    transform: translateY(-0.425rem) rotate(-45deg);
+  }
+  .home-nav-links {
+    display: none;
+    position: absolute;
+    z-index: 50;
+    top: 100%;
+    left: 2rem;
+    right: 2rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--dark-teal);
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
+  }
+  .nav-toggle:checked ~ .home-nav-links {
+    display: flex;
+  }
+  .home-nav-links .nav-btn {
+    width: 100%;
+    text-align: center;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 37.4375rem) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  /* nav: match phone padding (menu itself switches at 800px, above) */
+  .home-nav {
+    padding: 1rem 1.25rem;
+  }
+  .home-nav-links {
+    left: 1.25rem;
+    right: 1.25rem;
+  }
+
+  /* home */
+  .home-hero {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+  .headline {
+    font-size: 2.25rem;
+  }
+  .home-action-row {
+    margin-bottom: 2.25rem;
+  }
+  .home-action-row .action-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .home-stats {
+    gap: 2rem;
+  }
+  .stat-number {
+    font-size: 1.6rem;
+  }
+  .hero-card-outer {
+    width: 100%;
+    padding: 0.75rem;
+  }
+  .home-features {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.25rem;
+  }
+
+  /* page content: 1.25rem side margins */
+  .listings,
+  .explore-body {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  /* explore: filters stacked in one column, full width; one card per row */
+  .filter-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .filter-group select,
+  .filter-group input {
+    width: 100%;
+  }
   .explore-grid,
   .event-grid {
     grid-template-columns: 1fr;
+  }
+  .map-overlay-cards {
+    width: auto;
+    right: 1rem;
+    max-height: 55%;
+  }
+
+  /* details */
+  .details-carousel-track {
+    height: 220px;
+  }
+  .details-info {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+  .details-action-bar {
+    gap: 0.75rem;
+  }
+
+  /* forms (create / edit / profile): label above its field, full-width button */
+  .event-form-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .event-form-row label,
+  .edit-form-row label {
+    width: auto;
+  }
+  .event-form-row input,
+  .event-form-row textarea,
+  .event-form-row select {
+    width: 100%;
+    min-width: 0;
+  }
+  .event-form button[type="submit"] {
+    width: 100%;
+  }
+  .profile-pw-hint {
+    display: block;
+    margin: 0.25rem 0 0;
+  }
+
+  /* login / register */
+  .auth-form {
+    padding: 1.75rem 1.5rem;
   }
 }
