@@ -4,7 +4,6 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const authRoutes = require("./routes/auth");
 const eventRoutes = require("./routes/events");
-const User = require("./models/User");
 
 const app = express();
 
@@ -17,25 +16,34 @@ const clientOptions = {
   serverApi: { version: "1", strict: true, deprecationErrors: true },
 };
 
+// Reuse the MongoDB connection across Vercel function invocations.
+let connectionPromise;
+
 async function connectDB() {
-  try {
-    await mongoose.connect(uri, clientOptions);
-    await mongoose.connection.db.admin().command({ ping: 1 });
-    console.log("✅ Pinged the db. You successfully connected to MongoDB!");
-
-    try {
-      await User.collection.dropIndex("email_1");
-    } catch (e) {
-      if (e.code !== 27) throw e;
-    }
-
-    await User.syncIndexes();
-  } catch (err) {
-    console.error("❌ Connection failed:", err);
+  if (mongoose.connection.readyState === 1) {
+    return;
   }
-}
 
-connectDB();
+  if (!uri) {
+    throw new Error("MONGO_URI is not configured in the environment variables.");
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(uri, clientOptions)
+      .then(async () => {
+        await mongoose.connection.db.admin().command({ ping: 1 });
+        console.log("✅ Pinged the db. You successfully connected to MongoDB!");
+      })
+      .catch((err) => {
+        // Allow a later request to retry if the connection fails.
+        connectionPromise = null;
+        throw err;
+      });
+  }
+
+  return connectionPromise;
+}
 
 app.post("/api/geocode", async (req, res) => {
   try {
@@ -84,6 +92,20 @@ app.post("/api/geocode", async (req, res) => {
 
 app.get("/", (req, res) => {
   res.json({ message: "VendorHub backend is running" });
+});
+
+// Ensure MongoDB is connected before routes that query the database.
+app.use(["/api/auth", "/api/events"], async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error("❌ MongoDB connection failed:", err);
+    res.status(503).json({
+      error: "Database connection failed",
+      details: err.message,
+    });
+  }
 });
 
 app.use("/api/auth", authRoutes);
