@@ -292,6 +292,17 @@ function Dashboard() {
           </svg>
           <div>VendorHub</div>
         </Link>
+        <input
+          type="checkbox"
+          id="nav-toggle"
+          className="nav-toggle"
+          aria-label="Open menu"
+        />
+        <label htmlFor="nav-toggle" className="nav-burger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
         <div className="home-nav-links">
           <NavLink
             to="/explore"
