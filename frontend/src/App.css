@@ -1888,7 +1888,7 @@ p {
   .map-overlay-cards {
     width: auto;
     right: 1rem;
-    max-height: 13.125rem; /* 210px */
+    max-height: 18.625rem; /* 298px */
   }
   .overlay-header {
     padding: 0.5625rem 1.25rem;
