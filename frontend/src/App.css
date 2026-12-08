@@ -1547,6 +1547,23 @@ p {
   margin: 1rem 0;
 }
 
+/* ------- Select arrow ------- */
+/* custom chevron so the arrow sits 0.9rem from the border instead of touching it */
+.filter-group select,
+.event-form-row select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 0.75rem;
+  padding-right: 2.5rem;
+}
+
+.edit-form-row select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%23111111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
 /* ------- RESPONSIVENESS -------
    Phone   ≤ 37.4375rem (≤ 599px)
    Tablet  37.5–63.9375rem (600–1023px)
