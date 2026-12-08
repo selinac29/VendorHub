@@ -6,9 +6,9 @@ import {
   useLoadScript,
 } from "@react-google-maps/api";
 
+// height comes from .event-map in App.css (500px desktop, taller on tablet/phone)
 const mapContainerStyle = {
   width: "100%",
-  height: "500px",
   borderRadius: "1rem",
 };
 
@@ -81,6 +81,7 @@ function EventMap({
   return (
     <GoogleMap
       mapContainerStyle={mapContainerStyle}
+      mapContainerClassName="event-map"
       zoom={13}
       center={center}
       options={options}
