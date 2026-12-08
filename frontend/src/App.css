@@ -1808,7 +1808,10 @@ p {
     gap: 0.5rem;
     padding: 4.4375rem 1rem 2.0625rem; /* 71px top clears the ✕ button; panel 381px tall */
     background: var(--dark-teal);
-    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.18);
+    /* soft shadow + a 40% white veil over the rest of the page while the menu is open */
+    box-shadow:
+      0 0.625rem 1.875rem rgba(0, 0, 0, 0.18),
+      0 0 0 200vmax rgba(255, 255, 255, 0.4);
   }
   .nav-toggle:checked ~ .home-nav-links {
     display: flex;
