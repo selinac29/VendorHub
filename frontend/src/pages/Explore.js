@@ -5,6 +5,9 @@ import { PORT } from "../config";
 import EventMap from "../components/EventMap";
 import "../App.css";
 
+// matches the phone breakpoint in App.css
+const isPhone = () => window.matchMedia("(max-width: 37.4375rem)").matches;
+
 function Explore() {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
@@ -22,7 +25,12 @@ function Explore() {
   const [activeTab, setActiveTab] = useState("cards");
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [mapEvents, setMapEvents] = useState([]);
-  const [isOverlayVisible, setIsOverlayVisible] = useState(true);
+  // Phones (≤ 599px): event list starts hidden so the map is visible; tap the icon to open it
+  const [isOverlayVisible, setIsOverlayVisible] = useState(() => !isPhone());
+
+  useEffect(() => {
+    if (activeTab === "map") setIsOverlayVisible(!isPhone());
+  }, [activeTab]);
   const mapContainerRef = useRef(null);
 
   useEffect(() => {
