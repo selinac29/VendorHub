@@ -1792,19 +1792,23 @@ p {
   .nav-toggle:checked + .nav-burger span:nth-child(3) {
     transform: translateY(-0.425rem) rotate(-45deg);
   }
+  /* Figma "Nav menu open – Phone": full-width panel from the top edge, ✕ stays on top */
+  .nav-burger {
+    position: relative;
+    z-index: 60;
+  }
   .home-nav-links {
     display: none;
     position: absolute;
     z-index: 50;
-    top: 100%;
-    left: 2rem;
-    right: 2rem;
+    top: 0;
+    left: 0;
+    right: 0;
     flex-direction: column;
     gap: 0.5rem;
-    padding: 1rem;
+    padding: 4.4375rem 1rem 2.0625rem; /* 71px top clears the ✕ button; panel 381px tall */
     background: var(--dark-teal);
-    border-radius: 1rem;
-    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
+    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.18);
   }
   .nav-toggle:checked ~ .home-nav-links {
     display: flex;
@@ -1813,7 +1817,7 @@ p {
     width: 100%;
     text-align: center;
     font-size: 1rem;
-    padding: 0.75rem 1rem;
+    padding: 0.8125rem 1rem; /* 13px */
   }
 }
 
@@ -1822,13 +1826,9 @@ p {
     font-size: 1.75rem;
   }
 
-  /* nav: match phone padding (menu itself switches at 800px, above) */
+  /* nav: phone padding (menu itself switches at 800px, above) */
   .home-nav {
     padding: 1rem 1.25rem;
-  }
-  .home-nav-links {
-    left: 1.25rem;
-    right: 1.25rem;
   }
 
   /* home */
